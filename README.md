@@ -1,6 +1,6 @@
 # Fonts that are not fonts: 51 public repositories that can run a disguised script when you open and trust the folder
 
-Abdelrahman Gad, December 2026. AI agents (Claude Code) did the searching, file checks and drafting at my direction.
+Abdelrahman Wesam Gad, December 2026. AI agents (Claude Code) did the searching, file checks and drafting at my direction.
 
 ## Summary
 
