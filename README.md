@@ -77,6 +77,7 @@ The rule fires on a `tasks.json` task with `runOn` set to `folderOpen` whose com
 
 - **YARA:** 1,988 different font files on one Mac (1,159 ttf, 148 otf, 204 woff, 445 woff2, 32 eot). 3 hits, none of them an attack: two test files named `font.ttf` that are not fonts, and one empty woff2 file.
 - **Semgrep:** 10 different `tasks.json` files on the same Mac. 0 hits. None of them had a folder-open task, so this says very little.
+- **On projects the rules were not tuned on:** the 200 most starred GitHub projects and google/fonts, 5,536 font files. YARA flagged 4, all fake or nearly empty test files, no real font. Semgrep flagged none of 41 `tasks.json` files, but only 1 of them starts when the folder opens, so that number says little. [Every hit](measure/results.md).
 - The rules were not run on the 48 files from this research. The hits in `tests/` are harmless samples made for this repository.
 
 ## The 23 files
