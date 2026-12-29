@@ -6,7 +6,7 @@ Abdelrahman Wesam Gad, December 2026. AI agents (Claude Code) did the searching,
 
 - The sample is 287 public GitHub repositories with a VS Code task set to start when the folder opens.
 - In **51 of them**, that task runs `node` on a file named like a font, such as `fa-solid-700.ttf`. None of the 51 files starts like a font. All are script text.
-- The repositories belong to 45 accounts. The owners are probably victims, so they are not named.
+- The repositories belong to 45 accounts. I do not know which owners are victims, so none is named.
 - All 51 were reported to GitHub from my account on 22 December 2026. On 24 December all 51 repositories were still public, and 48 still had the file.
 - Those 48 come down to 23 distinct files. The hashes are below.
 
@@ -28,7 +28,7 @@ This adds a small December 2026 snapshot, which shows the files are still easy t
 
 ## Method and limits
 
-- **Sample:** the first 300 results of one GitHub code search, which gave 287 repositories. It isn't random, so it says nothing about GitHub as a whole. The exact search is withheld because it leads straight to the victims' repositories. Researchers can ask for it through "Report a vulnerability" on the Security tab of [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit).
+- **Sample:** the first 300 results of one GitHub code search, which gave 287 repositories. It isn't random, so it says nothing about GitHub as a whole. The exact search is withheld because it is a ready list of their repositories. Researchers can ask for it through "Report a vulnerability" on the Security tab of [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit).
 - **Check:** for each task that ran a font, image or media file as a program, the file's first bytes were compared with real font signatures. A script that starts with valid font bytes would be missed.
 - **Not analysed:** the files were read as bytes, never run, decoded or de-obfuscated. What they do is unknown. The disguise and the automatic start are verified. That they are malicious is a judgment based on those two facts and the published cases.
 - **Not recorded:** whether each project's nearest `package.json` says `"type": "module"`. Where it does, node may refuse the file.
