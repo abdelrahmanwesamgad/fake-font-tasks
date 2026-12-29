@@ -35,14 +35,14 @@ This adds a small December 2026 snapshot, which shows the files are still easy t
 
 ## Check your own projects
 
-Run this in the folder that holds your projects. It opens nothing.
+Run this in the folder that holds your projects. It runs nothing.
 
 ```bash
 grep -rl --include=tasks.json --include='*.code-workspace' folderOpen .
 find . -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.woff' -o -iname '*.woff2' -o -iname '*.eot' \) -exec file {} + | grep -vE ': +(TrueType|OpenType|Web Open Font|Embedded OpenType)'
 ```
 
-Read any task the first command lists. Inspect anything the second one lists; Git LFS pointers and saved error pages show up too. [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit) flags a disguised file when an auto-run task, hook or MCP server would run it.
+Read any task the first command lists. Inspect anything the second one lists; Git LFS pointers and saved error pages show up too. It misses odd endings: one of the 23 files is named `.orc`. [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit) flags a disguised file when an auto-run task, hook or MCP server would run it.
 
 If you find one, don't open that folder in an editor. If you already opened and trusted it, assume the machine may be compromised, and change your passwords and keys from a clean one. To stop VS Code from asking at all, set `"task.allowAutomaticTasks": "off"` yourself.
 
