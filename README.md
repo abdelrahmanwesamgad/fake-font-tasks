@@ -75,7 +75,7 @@ The rule fires on a `tasks.json` task with `runOn` set to `folderOpen` whose com
 ### Measured on 29 December 2026
 
 - **YARA:** 1,988 different font files on one Mac (1,159 ttf, 148 otf, 204 woff, 445 woff2, 32 eot). 3 hits, none of them an attack: two test files named `font.ttf` that are not fonts, and one empty woff2 file.
-- **Semgrep:** 13 different `tasks.json` files on the same Mac. 0 hits. None of them had a folder-open task, so this says very little.
+- **Semgrep:** 10 different `tasks.json` files on the same Mac. 0 hits. None of them had a folder-open task, so this says very little.
 - The rules were not run on the 48 files from this research. The hits in `tests/` are harmless samples made for this repository.
 
 ## The 23 files
