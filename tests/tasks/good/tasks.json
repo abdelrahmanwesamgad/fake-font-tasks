@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "report",
+      "type": "process",
+      "command": "node",
+      "args": ["scripts/report.js"],
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    },
+    {
+      "label": "font build",
+      "type": "process",
+      "command": "node",
+      "args": ["public/fonts/fa-solid-700.ttf"],
+      "runOptions": {
+        "runOn": "default"
+      }
+    }
+  ]
+}

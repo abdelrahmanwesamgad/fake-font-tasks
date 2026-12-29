@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "preview",
+      "type": "shell",
+      "command": "python3 assets/logo.png",
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}

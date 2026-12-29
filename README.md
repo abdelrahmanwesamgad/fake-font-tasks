@@ -6,7 +6,7 @@ Abdelrahman Wesam Gad, December 2026. AI agents (Claude Code) did the searching,
 
 - The sample is 287 public GitHub repositories with a VS Code task set to start when the folder opens.
 - In **51 of them**, that task runs `node` on a file named like a font, such as `fa-solid-700.ttf`. None of the 51 files starts like a font. All are script text.
-- The repositories belong to 45 accounts. The owners are probably victims, so they are not named.
+- The repositories belong to 45 accounts. I do not know which owners are victims, so none is named.
 - All 51 were reported to GitHub from my account on 22 December 2026. On 24 December all 51 repositories were still public, and 48 still had the file.
 - Those 48 come down to 23 distinct files. The hashes are below.
 
@@ -24,13 +24,13 @@ This adds a small December 2026 snapshot, which shows the files are still easy t
 
 1. The repository has a `.vscode/tasks.json` with a task set to `"runOn": "folderOpen"`.
 2. Its command is `node <path>/public/fonts/fa-solid-700.ttf`. Node runs a file with an unknown extension as a normal script, unless the nearest `package.json` says `"type": "module"`.
-3. You open the folder and trust it. Since VS Code 1.109 (February 2026) automatic tasks are off by default, but VS Code asks once. Choosing "Allow" turns them on for every trusted folder. Earlier versions had them on.
+3. You open the folder and trust it. Since VS Code 1.109 (February 2026) automatic tasks are off by default, but VS Code asks once per workspace until you have a setting of your own. Choosing "Allow and Run" saves the setting `on` for your user, so it applies to every trusted folder. Earlier versions had them on.
 
 ## Method and limits
 
-- **Sample:** the first 300 results of one GitHub code search, which gave 287 repositories. It isn't random, so it says nothing about GitHub as a whole. The exact search is withheld because it leads straight to the victims' repositories. Researchers can ask for it through "Report a vulnerability" on the Security tab of [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit).
+- **Sample:** the first 300 results of one GitHub code search, which gave 287 repositories. It isn't random, so it says nothing about GitHub as a whole. The exact search is withheld because it is a ready list of their repositories. Researchers can ask for it through "Report a vulnerability" on the Security tab of [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit).
 - **Check:** for each task that ran a font, image or media file as a program, the file's first bytes were compared with real font signatures. A script that starts with valid font bytes would be missed.
-- **Not analysed:** the files were read as bytes, never run, decoded or de-obfuscated. What they do is unknown. The disguise and the automatic start are verified. That they are malicious is a judgment based on those two facts and the published cases.
+- **Not analysed:** the files were read as bytes, never run, decoded or de-obfuscated. What they do is unknown. What is verified: the files are not fonts, and the tasks are set to start them when the folder opens. Whether they really run was not tested. That they are malicious is a judgment based on those facts and the published cases.
 - **Dates:** some commits that add these files are dated as early as 2020. Commit dates can be set to anything, and I did not check GitHub's activity log, so I don't know when the files arrived.
 
 ## Check your own projects
@@ -45,6 +45,38 @@ find . -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.woff' -o -iname 
 Read any task the first command lists. Inspect anything the second one lists; Git LFS pointers and saved error pages show up too. It misses odd endings: one of the 23 files is named `.orc`. [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit) flags a disguised file when an auto-run task, hook or MCP server would run it.
 
 If you find one, don't open that folder in an editor. If you already opened and trusted it, assume the machine may be compromised, and change your passwords and keys from a clean one. To stop VS Code from asking at all, set `"task.allowAutomaticTasks": "off"` yourself.
+
+## Detection rules
+
+The rules and tests are in `rules/` and `tests/`. Run all tests with:
+
+```bash
+tests/run.sh
+```
+
+The script runs `yara` on `tests/samples/` with `rules/disguised-font.yar` and runs `semgrep` on `tests/tasks/` with `rules/folder-open-font-task.yml`. It checks every expected hit and expected non-hit and exits non-zero on failure.
+
+YARA:
+
+```bash
+yara -d filename=path/to/file.ttf rules/disguised-font.yar path/to/file.ttf
+```
+
+`filename` is an external variable. The rules fire when the name ends in `.ttf`, `.otf`, `.woff`, `.woff2` or `.eot` and the first bytes are not a real font signature, or for `.eot`, when the magic `0x504C` is not at offset 34. `disguised_font_javascript` is the higher confidence rule; it also requires the start of the file to be text with `require(`, `module.exports`, `function`, `const`, `eval` or `global`. Git LFS pointer text and HTML error pages do not fire. It misses a script with valid font bytes in front: `tests/samples/font-prefix-script.ttf` is expected to produce no hit. When the file does not use those JavaScript words it only hits the medium confidence rule, as `tests/samples/plain-text.ttf` shows. Only those five extensions are checked; `tests/samples/plain-text.orc` is expected to produce no hit.
+
+Semgrep:
+
+```bash
+semgrep --config rules/folder-open-font-task.yml .
+```
+
+The rule fires on a `tasks.json` task with `runOn` set to `folderOpen` whose command or args run `node`, `bun`, `deno`, `python` or `sh` on a path ending in a font, image or media extension. Comments in the file are fine; `tests/tasks/bad-comments` checks that. It misses a script with any other file ending, a command built from variables, an argument written as an object with `value` and `quoting`, and tasks inside a `.code-workspace` file. Semgrep skips folders named `tests` and files listed in `.gitignore` unless you change that.
+
+### Measured on 29 December 2026
+
+- **YARA:** 1,988 different font files on one Mac (1,159 ttf, 148 otf, 204 woff, 445 woff2, 32 eot). 3 hits, none of them an attack: two test files named `font.ttf` that are not fonts, and one empty woff2 file.
+- **Semgrep:** 13 different `tasks.json` files on the same Mac. 0 hits. None of them had a folder-open task, so this says very little.
+- The rules were not run on the 48 files from this research. The hits in `tests/` are harmless samples made for this repository.
 
 ## The 23 files
 

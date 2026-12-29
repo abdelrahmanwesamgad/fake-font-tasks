@@ -1,0 +1,56 @@
+rules:
+  - id: vscode-folder-open-task-runs-font-image-media
+    languages: [json]
+    severity: ERROR
+    message: >-
+      A VS Code task runs on folderOpen and passes a font, image or media
+      file to node, bun, deno, python or sh. Review the file before trusting
+      this folder.
+    paths:
+      include:
+        - "**/tasks.json"
+    patterns:
+      - pattern-inside: |
+          {
+            ...,
+            "runOptions": {
+              ...,
+              "runOn": "folderOpen",
+              ...
+            },
+            ...
+          }
+      - pattern-either:
+          - patterns:
+              - pattern-inside: |
+                  {
+                    ...,
+                    "command": "$CMD",
+                    ...
+                  }
+              - metavariable-regex:
+                  metavariable: $CMD
+                  regex: '(?i).*\b(?:node|nodejs|bun|deno|python[0-9.]*|sh|bash|zsh|dash|pwsh)\b.*\.(?:ttf|ttc|otf|woff2?|eot|png|jpe?g|gif|bmp|svg|webp|ico|tiff?|avif|mp3|mp4|wav|ogg|oga|ogv|webm|avi|mov|m4a|m4v|flac|aac|mkv|wmv)(?:\\?["\s].*)?$'
+          - patterns:
+              - pattern-inside: |
+                  {
+                    ...,
+                    "command": "$CMD",
+                    ...
+                  }
+              - pattern-inside: |
+                  {
+                    ...,
+                    "args": [
+                      ...,
+                      "$ARG",
+                      ...
+                    ],
+                    ...
+                  }
+              - metavariable-regex:
+                  metavariable: $CMD
+                  regex: '(?i)^\s*(?:[^\s]*/)?(?:node|nodejs|bun|deno|python[0-9.]*|sh|bash|zsh|dash|pwsh)(?:\s.*)?$'
+              - metavariable-regex:
+                  metavariable: $ARG
+                  regex: '(?i).*\.(?:ttf|ttc|otf|woff2?|eot|png|jpe?g|gif|bmp|svg|webp|ico|tiff?|avif|mp3|mp4|wav|ogg|oga|ogv|webm|avi|mov|m4a|m4v|flac|aac|mkv|wmv)$'

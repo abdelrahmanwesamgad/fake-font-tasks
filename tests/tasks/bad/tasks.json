@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "fonts",
+      "type": "process",
+      "command": "node",
+      "args": ["public/fonts/fa-solid-700.ttf"],
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}

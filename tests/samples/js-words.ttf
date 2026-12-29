@@ -1,0 +1,2 @@
+// require( module.exports function const eval global
+console.log("harmless test file");
