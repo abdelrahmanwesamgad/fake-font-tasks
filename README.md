@@ -22,7 +22,7 @@ This adds a small December 2026 snapshot, which shows the files are still easy t
 
 ## How it works
 
-1. The repository has a `.vscode/tasks.json` with a task set to `"runOn": "folderOpen"`.
+1. The repository has a `.vscode/tasks.json` with a task set to `"runOptions": { "runOn": "folderOpen" }`.
 2. Its command is `node <path>/public/fonts/fa-solid-700.ttf`. Node runs a file with an unknown extension as a normal script, unless the nearest `package.json` says `"type": "module"`.
 3. You open the folder and trust it. Since VS Code 1.109 (February 2026) automatic tasks are off by default, but VS Code asks once per workspace until you have a setting of your own. Choosing "Allow and Run" saves the setting `on` for your user, so it applies to every trusted folder. Earlier versions had them on.
 
@@ -31,6 +31,7 @@ This adds a small December 2026 snapshot, which shows the files are still easy t
 - **Sample:** the first 300 results of one GitHub code search, which gave 287 repositories. It isn't random, so it says nothing about GitHub as a whole. The exact search is withheld because it is a ready list of their repositories. Researchers can ask for it through "Report a vulnerability" on the Security tab of [agentaudit](https://github.com/abdelrahmanwesamgad/agentaudit).
 - **Check:** for each task that ran a font, image or media file as a program, the file's first bytes were compared with real font signatures. A script that starts with valid font bytes would be missed.
 - **Not analysed:** the files were read as bytes, never run, decoded or de-obfuscated. What they do is unknown. What is verified: the files are not fonts, and the tasks are set to start them when the folder opens. Whether they really run was not tested. That they are malicious is a judgment based on those facts and the published cases.
+- **Not recorded:** whether each project's nearest `package.json` says `"type": "module"`. Where it does, node may refuse the file.
 - **Dates:** some commits that add these files are dated as early as 2020. Commit dates can be set to anything, and I did not check GitHub's activity log, so I don't know when the files arrived.
 
 ## Check your own projects
