@@ -1,0 +1,23 @@
+name: Measure
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [measure/run.sh, measure/projects.txt, .github/workflows/measure.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update && sudo apt-get install -y yara python3-venv
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q semgrep==1.190.0
+          echo "$RUNNER_TEMP/v/bin" >> "$GITHUB_PATH"
+      - run: measure/run.sh && cat measure/results.md >> "$GITHUB_STEP_SUMMARY"
