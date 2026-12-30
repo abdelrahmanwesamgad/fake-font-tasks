@@ -7,7 +7,7 @@ Abdelrahman Wesam Gad, December 2026. AI agents (Claude Code) did the searching,
 - The sample is 287 public GitHub repositories with a VS Code task set to start when the folder opens.
 - In **51 of them**, that task runs `node` on a file named like a font, such as `fa-solid-700.ttf`. None of the 51 files starts like a font. All are script text.
 - The repositories belong to 45 accounts. I do not know which owners are victims, so none is named.
-- All 51 were reported to GitHub from my account on 22 December 2026. On 24 December all 51 repositories were still public, and 48 still had the file.
+- All 51 were reported to GitHub from my account on 22 December 2026. On 24 December all 51 repositories were still public, and 48 still had the file. On 30 December all 51 were still public and 47 still had it. I have no answer from GitHub on record.
 - Those 48 come down to 23 distinct files. The hashes are below.
 
 ## What was already known
