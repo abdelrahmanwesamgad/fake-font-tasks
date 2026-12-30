@@ -109,3 +109,7 @@ Also as a [CSV file](fake-font-hashes.csv).
 | `e7f02cf741c531ea7c69685988ffe9217dd63512a7164325a7502b9a25c1b489` | 31,184 | 1 | fa-solid-600.ttf |
 | `748cd8ad3fbde64647ef71982860f4b898b9591c2bd7de0d571755da3e0658d5` | 30,933 | 1 | fa-brand-400.orc |
 | `8fef3b4c128d19abcba1bb3b221e9228b4d7c999d67d6a062033b2c92ea4ea16` | 37,661 | 1 | fa-solid-900.woff2 |
+
+## License
+
+Free to use, change and share, but not to sell. The code and the data are public. The exact terms are the MIT License plus the Commons Clause, in [LICENSE](LICENSE).
